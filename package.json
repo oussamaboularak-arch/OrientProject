@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "orient_trans",
+  "version": "1.0.0",
+  "main": "src/main/main.js",
+  "description": "Orient - Desktop Management System",
+  "author": "Orient",
+  "license": "ISC",
+  "scripts": {
+    "build": "cd src/renderer && vite build",
+    "dev": "cd src/renderer && vite build --watch",
+    "start": "npm run build && electron .",
+    "electron": "electron .",
+    "electron:dev": "npm run build && electron .",
+    "prepare-db": "node src/main/db/prepare-db.js",
+    "populate-db": "node src/main/db/populate-db.js",
+    "postinstall": "npx electron-rebuild -f -w better-sqlite3",
+    "build:web": "cd src/renderer && vite build",
+    "build:electron": "electron-builder",
+    "dist": "npm run build && npm run build:electron",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "build-installer": "node build-installer.js"
+  },
+  "dependencies": {
+    "@electron/rebuild": "^4.0.1",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^7.3.5",
+    "@mui/x-data-grid": "^8.18.0",
+    "better-sqlite3": "^12.4.1",
+    "jspdf": "^3.0.4",
+    "jspdf-autotable": "^5.0.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^6.20.0",
+    "recharts": "^3.6.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.21",
+    "electron": "^38.2.1",
+    "electron-builder": "^26.0.12",
+    "electron-rebuild": "^3.2.9",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.18",
+    "vite": "^5.0.8"
+  },
+  "build": {
+    "appId": "com.orienttransport.app",
+    "productName": "Orient",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "src/main/db/app.db",
+        "to": "app.db"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/renderer/assets/styles/orient.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Orient"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.business",
+      "icon": "src/renderer/assets/styles/Orient-logo.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "src/renderer/assets/styles/Orient-logo.png"
+    }
+  }
+}

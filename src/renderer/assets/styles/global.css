@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html[lang="ar"] {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    @apply font-sans antialiased bg-gray-100;
+  }
+  
+  #root {
+    @apply w-full h-screen overflow-hidden;
+  }
+  
+  button {
+    @apply cursor-pointer border-none outline-none;
+  }
+  
+  input, select, textarea {
+    @apply outline-none;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-line-clamp: 2;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
