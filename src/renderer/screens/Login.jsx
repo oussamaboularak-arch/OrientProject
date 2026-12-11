@@ -2,7 +2,6 @@ import React, { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../utils/AuthContext';
 import { validateLogin, initializeUsers } from '../models/User';
 import orientIcon from '../assets/styles/orient-logo.ico';
-import TrialInfoModal from '../components/TrialInfoModal';
 import { useLanguage } from '../utils/LanguageContext';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 
@@ -14,39 +13,15 @@ function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(true);
   const { login } = useContext(AuthContext);
-  const [trialOpen, setTrialOpen] = useState(false);
-  const [licenseStatus, setLicenseStatus] = useState(null);
 
   useEffect(() => {
     initializeUsers();
-    (async () => {
-      try {
-        const s = await window.electronAPI.getLicenseStatus();
-        setLicenseStatus(s);
-      } catch {}
-    })();
   }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
-
-    try {
-      const s = licenseStatus || await window.electronAPI.getLicenseStatus();
-      if (s.deviceMismatch && !s.activated) {
-        setError('Access denied: application copied to another device. Activation required.');
-        setTrialOpen(true);
-        setIsLoading(false);
-        return;
-      }
-      if (!s.activated && !s.trialOk) {
-        setError('Trial expired. Please activate to continue.');
-        setTrialOpen(true);
-        setIsLoading(false);
-        return;
-      }
-    } catch {}
 
     if (!username || !password) {
       setError('Please enter both username and password');
@@ -214,8 +189,6 @@ function Login() {
           </section>
         </div>
       </main>
-
-      <TrialInfoModal open={trialOpen} onClose={() => setTrialOpen(false)} />
     </div>
   );
 }

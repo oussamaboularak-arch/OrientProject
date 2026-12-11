@@ -6,7 +6,6 @@ import Dashboard from './screens/Dashboard';
 import Users from './screens/Users';
 import Settings from './screens/Settings';
 import { AuthContext } from './utils/AuthContext';
-import TrialInfoModal from './components/TrialInfoModal';
 import { getStoredAuth, setStoredAuth, clearStoredAuth } from './utils/storage';
 import CloseConfirmationModal from './components/CloseConfirmationModal';
 import Contracts from './screens/Contracts';
@@ -17,8 +16,6 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [showCloseModal, setShowCloseModal] = useState(false);
 
-  const [trialExpired, setTrialExpired] = useState(false);
-
   useEffect(() => {
     // Check for stored authentication
     const storedAuth = getStoredAuth();
@@ -26,23 +23,6 @@ function App() {
       setAuth(storedAuth);
     }
     setLoading(false);
-    
-    // Poll for license expiration globally
-    const checkLicense = async () => {
-      try {
-        const s = await window.electronAPI.getLicenseStatus();
-        if ((!s.trialOk || s.deviceMismatch) && !s.activated) {
-          setTrialExpired(true);
-        } else {
-          setTrialExpired(false);
-        }
-      } catch (e) {
-        console.error('Failed to check license:', e);
-      }
-    };
-    checkLicense();
-    const interval = setInterval(checkLicense, 5000);
-    return () => clearInterval(interval);
   }, []);
 
   const login = (username, role) => {
@@ -125,10 +105,6 @@ function App() {
         onConfirm={handleCloseConfirm}
         onCancel={handleCloseCancel}
       />
-      {/* Forced Trial Modal when expired */}
-      {trialExpired && (
-        <TrialInfoModal open={true} forced={true} onClose={() => {}} />
-      )}
     </AuthContext.Provider>
   );
 }

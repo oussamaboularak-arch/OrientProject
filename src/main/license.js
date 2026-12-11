@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const TRIAL_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
+const TRIAL_DURATION_MS = 365 * 24 * 60 * 60 * 1000;
 
 function getPrimaryIPv4() {
   const ifaces = os.networkInterfaces();
